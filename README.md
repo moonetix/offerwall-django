@@ -62,14 +62,14 @@ Sign in at `/accounts/login/` and open `/earn/`.
 | --- | --- |
 | `MOONETIX_APP_ID` | Dashboard, Offerwalls, your offerwall, Integration |
 | `MOONETIX_LINK_SALT` | Same place: the link hash salt. Signs offerwall links. |
-| `MOONETIX_POSTBACK_KEY` | Postback page: the postback secret key. Signs postbacks. |
+| `MOONETIX_POSTBACK_KEY` | Your offerwall, Postback: the postback secret key. Signs postbacks. |
 | `DJANGO_SECRET_KEY` | Required unless `DJANGO_DEBUG=1`. Without it the app stops with `Set DJANGO_SECRET_KEY, or DJANGO_DEBUG=1 for local development.` |
 | `DJANGO_DEBUG` | Optional, default `0`. Only `1` turns debug on. |
 | `DJANGO_ALLOWED_HOSTS` | Optional, default `127.0.0.1,localhost`. Comma-separated. Add your real host in production. |
 | `DATABASE_PATH` | Optional, default `db.sqlite3` in the project folder. |
 | `MOONETIX_LOG_LEVEL` | Optional, default `INFO`. Level of the `moonetix` logger that records every postback. |
 
-Save this postback URL on the Postback page of your dashboard, with your real host. Keep the slash before `?`: without it, `APPEND_SLASH` answers 301 and Moonetix does not follow redirects.
+Save this postback URL in the Postback section of your offerwall, with your real host. Keep the slash before `?`: without it, `APPEND_SLASH` answers 301 and Moonetix does not follow redirects.
 
 ```text
 https://yoursite.com/moonetix/postback/?tx={transaction_id}&user={user_id}&reward={reward}&status={status}&event={event_id}&payout={payout}&offer={offer_name}&hash={hash}
@@ -146,9 +146,9 @@ npx github:moonetix/postback-tester --preset moonetix \
 
 ## Test it with Moonetix
 
-1. Deploy to a public https host and save the postback URL above on the Postback page.
+1. Deploy to a public https host and save the postback URL above in the Postback section of your offerwall.
 2. Open Offerwalls, your offerwall, Integration. Under Integration status, use Check a link: type user ID `1` into Test a link and compare it with the iframe `src` on your Earn page. They must be identical.
-3. Click **Send a test postback**, once with status 1 and once with status 2. The result window should show 200 and `Test postback: hash OK, nothing credited`. You can also send one from the Postback page.
+3. Click **Send a test postback**, once with status 1 and once with status 2. The result window should show 200 and `Test postback: hash OK, nothing credited`. You can also send one from the Postback section.
 4. Every attempt and your server's answer are listed under Reports, Postbacks.
 5. Open the offerwall from a normal home or mobile connection. VPNs, proxies, Tor and data center networks see a block page.
 

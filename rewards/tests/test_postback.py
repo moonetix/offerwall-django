@@ -119,7 +119,7 @@ class PostbackTests(TestCase):
         self.assertEqual(response["Cache-Control"], "no-store")
 
     def test_url_without_trailing_slash_redirects(self):
-        # Shows why the postback URL must end in /moonetix/postback/ on the Postback page.
+        # Shows why the postback URL must end in /moonetix/postback/ in the Postback section of your offerwall.
         self.assertEqual(self.get(PB["credit_150"].replace("/postback/?", "/postback?")).status_code, 301)
 
     @override_settings(MOONETIX_POSTBACK_KEY="")
